@@ -25,9 +25,7 @@ button{background:#16a34a;color:#fff;font-weight:bold}
 </div>
 
 <div id="app" class="hidden">
-<div style="display:flex;justify-content:space-between;align-items:center"><h2>Dashboard</h2><button onclick="logout()" style="width:auto;padding:8px 16px">Logout</button></div>
-
-<div id="admin" class="card hidden">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0"><div style="background:#14b8a6;color:#fff;padding:20px;border-radius:12px"><b>Active Signals</b><h2>1</h2></div><div style="background:#22c55e;color:#fff;padding:20px;border-radius:12px"><b>My Plan</b><h2>Free</h2></div><div style="background:#ef4444;color:#fff;padding:20px;border-radius:12px"><b>Signal History</b><h2>View</h2></div><div style="background:#3b82f6;color:#fff;padding:20px;border-radius:12px"><b>Latest Signals</b><h2>↓ Below</h2></div></div>
 <h3>Admin: Post Signal</h3>
 <input id="pair" placeholder="Pair e.g. XAUUSD">
 <select id="type"><option>BUY</option><option>SELL</option></select>
