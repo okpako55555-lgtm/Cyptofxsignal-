@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CryptoFXSignal</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+body{font-family:Arial;background:#0b1220;color:#fff;padding:20px}
+input,select,button{width:100%;padding:13px;margin:7px 0;border-radius:8px;border:0;box-sizing:border-box}
+button{background:#16a34a;color:#fff;font-weight:bold}
+.card{background:#162033;padding:15px;border-radius:12px;margin:12px 0}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<h2>CryptoFXSignal</h2>
+<p>Trading signals only. No deposit, no guaranteed profit.</p>
+
+<div id="auth" class="card">
+<input id="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<button onclick="register()">Register</button>
+<p id="msg"></p>
+</div>
+
+<div id="app" class="hidden">
+<button onclick="logout()">Logout</button>
+
+<div id="admin" class="card hidden">
+<h3>Admin: Post Signal</h3>
+<input id="pair" placeholder="Pair e.g. XAUUSD">
+<select id="type"><option>BUY</option><option>SELL</option></select>
+<input id="entry" placeholder="Entry">
+<input id="sl" placeholder="Stop Loss">
+<input id="tp" placeholder="Take Profit">
+<button onclick="postSignal()">Post Signal</button>
+</div>
+
+<h3>Latest Signals</h3>
+<div id="signals"></div>
+</div>
+
+<script>
+const supabaseClient = supabase.createClient(
+'https://apfdrigbkslnfuanxtfa.supabase.co',
+'PASTE_YOUR_PUBLISHABLE_KEY_HERE'
+);
+
+async function register(){
+ const {error}=await supabaseClient.auth.signUp({email:email.value,password:password.value});
+ msg.textContent=error?error.message:'Registered. Now login.';
+}
+async function login(){
+ const {data,error}=await supabaseClient.auth.signInWithPassword({email:email.value,password:password.value});
+ if(error){msg.textContent=error.message;return;}
+ showApp(data.user);
+}
+async function showApp(user){
+ auth.classList.add('hidden'); app.classList.remove('hidden');
+ const {data}=await supabaseClient.from('profiles').select('role').eq('id',user.id).single();
+ if(data && data.role==='admin') admin.classList.remove('hidden');
+ loadSignals();
+}
+async function postSignal(){
+ const {error}=await supabaseClient.from('signals').insert({
+  pair:pair.value,type:type.value,entry:entry.value,
+  stop_loss:sl.value,take_profit:tp.value
+ });
+ alert(error?error.message:'Signal posted');
+ loadSignals();
+}
+async function loadSignals(){
+ const {data,error}=await supabaseClient.from('signals').select('*').order('created_at',{ascending:false});
+ signals.innerHTML=error?error.message:data.map(s=>
+ `<div class="card"><b>${s.pair} - ${s.type}</b><br>Entry: ${s.entry}<br>SL: ${s.stop_loss}<br>TP: ${s.take_profit}</div>`
+ ).join('') || 'No signal yet';
+}
+async function logout(){await supabaseClient.auth.signOut();location.reload();}
+supabaseClient.auth.getUser().then(({data})=>{if(data.user)showApp(data.user)});
+</script>
+</body>
+</html>
