@@ -24,7 +24,7 @@ button{background:#16a34a;color:#fff;font-weight:bold}
 <p id="msg"></p>
 </div>
 
-<div id="app" class="hidden">
+<div id="app" class="hidden"><button onclick="supabaseClient.auth.signOut().then(()=>location.reload())" style="float:right;width:auto;padding:8px 14px">Logout</button>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0"><div style="background:#14b8a6;color:#fff;padding:20px;border-radius:12px"><b>Active Signals</b><h2>1</h2></div><div style="background:#22c55e;color:#fff;padding:20px;border-radius:12px"><b>My Plan</b><h2>Free</h2></div><div style="background:#ef4444;color:#fff;padding:20px;border-radius:12px"><b>Signal History</b><h2>View</h2></div><div style="background:#3b82f6;color:#fff;padding:20px;border-radius:12px"><b>Latest Signals</b><h2>↓ Below</h2></div></div>
 <h3>Admin: Post Signal</h3>
 <input id="pair" placeholder="Pair e.g. XAUUSD">
